@@ -1625,10 +1625,14 @@ function CanvasElement({ el, selected, isEditing, onSelect, onStartEdit, onStopE
       if (dragging) onDragEnd?.();
       div.removeEventListener('pointermove', onMove);
       div.removeEventListener('pointerup', onUp);
+      div.removeEventListener('pointercancel', onUp);
+      window.removeEventListener('pointerup', onUp);
     }
 
     div.addEventListener('pointermove', onMove);
     div.addEventListener('pointerup', onUp);
+    div.addEventListener('pointercancel', onUp);
+    window.addEventListener('pointerup', onUp);   // safety net when pointer released outside canvas
   }
 
   function startResize(e, corner) {
@@ -1685,11 +1689,15 @@ function CanvasElement({ el, selected, isEditing, onSelect, onStartEdit, onStopE
       div.style.boxShadow = '';
       div.removeEventListener('pointermove', onMove);
       div.removeEventListener('pointerup', onUp);
+      div.removeEventListener('pointercancel', onUp);
+      window.removeEventListener('pointerup', onUp);
       if (inSnapZone && onToast) onToast('⛶ Image filled the page');
     }
 
     div.addEventListener('pointermove', onMove);
     div.addEventListener('pointerup', onUp);
+    div.addEventListener('pointercancel', onUp);
+    window.addEventListener('pointerup', onUp);   // safety net when pointer released outside canvas
   }
 
   const style = {
